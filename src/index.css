@@ -1,0 +1,119 @@
+/* Global Styles & Design System */
+:root {
+  --primary-bg: #f8fafc;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --accent-color: #3b82f6;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #f1f5f9, #e2e8f0, #cbd5e1, #94a3b8);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Container */
+.glass-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    inset 0 0 20px rgba(255, 255, 255, 0.5);
+  border-radius: 2.5rem;
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Face Buttons Pulse/Hover */
+.mood-btn {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mood-btn:hover {
+  transform: scale(1.18) translateY(-8px);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.12));
+}
+
+.mood-btn:hover span {
+  transform: translateY(2px);
+  opacity: 1;
+}
+
+.mood-btn:active {
+  transform: scale(0.92);
+}
+
+/* Success Animation */
+@keyframes slideUpFade {
+  0% { transform: translateY(30px); opacity: 0; scale: 0.9; }
+  100% { transform: translateY(0); opacity: 1; scale: 1; }
+}
+
+.animate-message {
+  animation: slideUpFade 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Pulse animation for the Distressed mood */
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 0 0 rgba(153, 27, 27, 0.4); transform: scale(1); }
+  50% { box-shadow: 0 0 0 15px rgba(153, 27, 27, 0); transform: scale(1.05); }
+  100% { box-shadow: 0 0 0 0 rgba(153, 27, 27, 0); transform: scale(1); }
+}
+
+.distressed-pulse {
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+/* Smooth Entrance */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Grid Layout Improvements */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 480px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
